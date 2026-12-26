@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSV Chart Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="csv.js"></script>
+  <script defer src="chart.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell">
+      <h1>CSV Chart Studio</h1>
+      <p>Turn a spreadsheet into a chart, right in your browser.</p>
+    </div>
+  </header>
+  <main class="shell workspace">
+    <section class="panel" aria-labelledby="data-title">
+      <h2 id="data-title">Data source</h2>
+      <label for="file">Open a CSV file</label>
+      <input type="file" id="file" accept=".csv,text/csv">
+      <form id="paste">
+        <label for="csv">Or paste CSV</label>
+        <textarea id="csv" rows="7" spellcheck="false" aria-describedby="format" placeholder="Month,Visitors&#10;January,1280"></textarea>
+        <p id="format" class="hint">Use commas and a header row.</p>
+        <div class="actions">
+          <button type="submit">Load pasted CSV</button>
+          <button type="button" id="sample" class="secondary">Load sample</button>
+        </div>
+      </form>
+      <p id="load-status" role="status"></p>
+      <p id="error" role="alert"></p>
+      <fieldset id="settings" disabled>
+        <legend>Chart settings</legend>
+        <label for="labels">Label column</label>
+        <select id="labels"></select>
+        <label for="values">Numeric column</label>
+        <select id="values"></select>
+        <label for="type">Chart type</label>
+        <select id="type"><option value="bar">Bar</option><option value="line">Line</option></select>
+      </fieldset>
+    </section>
+    <section class="panel preview" aria-labelledby="preview-title">
+      <div class="preview-header">
+        <h2 id="preview-title">Chart preview</h2>
+        <button id="export" class="secondary" disabled>Export SVG</button>
+      </div>
+      <p id="chart-status" class="hint" role="status"></p>
+      <div id="chart" class="plot" tabindex="0" role="region" aria-label="Scrollable chart"></div>
+      <details id="data-view" hidden>
+        <summary>View chart data</summary>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable chart data">
+          <table><caption class="sr-only">Values plotted in the chart</caption><thead></thead><tbody></tbody></table>
+        </div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
