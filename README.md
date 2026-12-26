@@ -33,3 +33,10 @@ Central,
 South,-4
 ```
 
+## Online demo
+
+[Open CSV Chart Studio](https://er-shubham-yadav.github.io/csv-chart-studio/)
+
+## Feedback
+
+[Open an issue](https://github.com/er-shubham-yadav/csv-chart-studio/issues) to report a bug or suggest an improvement. Include steps, expected and actual results, and a small non-sensitive CSV if useful.
